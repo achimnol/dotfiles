@@ -221,6 +221,7 @@ gh extension install seachicken/gh-poi  # extension to clean up local branches
 git cclone [-b <branch>] [--recurse-submodules] [-q] <url> [<dir>]
 git cclone --warm <url>    # create/refresh only the cache
 git cclone --cache-dir     # print the cache location
+git cclone --print-cache <url>  # print the cache path for a URL
 ```
 
 It keeps a bare mirror per repository under `~/.cache/git-cclone/<host>/<path>.git`
@@ -230,7 +231,15 @@ copy-on-write (`cp -c` on APFS, `cp --reflink` on Btrfs/XFS/ZFS 2.2+) → hardli
 `origin` is set to the URL you typed and the default (or `-b`) branch is checked out with parallel checkout.
 Options it does not handle (`--depth`, `--bare`, `--mirror`, ...) and local paths are passed through to the plain `git clone`.
 
+Each repository is identified by a normalized `<host>[_<port>]/<path>` key, so different spellings of the same repository share one cache:
+the scheme, user name, trailing `.git`/`/`, and default ports (ssh 22, https 443, http 80, git 9418) are ignored;
+`url.<base>.insteadOf` rewrites are applied and ssh host aliases are resolved to the real `HostName`/`Port` via `ssh -G`;
+host names are lowercased, and so are paths on hosts with case-insensitive paths (`github.com`, `gitlab.com`, `bitbucket.org`);
+other unsafe characters are percent-encoded so distinct URLs never collide.
+Check which cache a URL maps to with `git cclone --print-cache <url>`.
+
 * Change the cache location with `GIT_CCLONE_DIR` or `git config --global cclone.dir <path>`.
+* Treat paths on more hosts as case-insensitive with `git config --global --add cclone.caseInsensitiveHost <host>`.
 * Force a copy method with `GIT_CCLONE_STRATEGY=cow|hardlink|copy`.
 * To make `git clone` itself use the cache, add `export GIT_CCLONE_WRAP=1` to `~/.zshrc_local`.
   Bypass it per command with `git clone --no-cache ...` or `command git clone ...`.
