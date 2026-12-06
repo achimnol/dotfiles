@@ -144,7 +144,7 @@ When NeoVim is executed for the first time, it will automatically install and lo
 
 As of NeoVim 0.12 and the latest nvim-treesitter plugin (the main branch), you need to install the prebuilt `tree-sitter-cli` to build and update parsers.
 ```shell
-npm install -g tree-sitter-cli
+brew install tree-sitter-cli
 ```
 
 Install the CoC and treesitter plugins after initialization CoC itself.
