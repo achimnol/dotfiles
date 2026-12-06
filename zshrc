@@ -122,6 +122,7 @@ export TTY=$(tty)
 export SVN_EDITOR=vim
 export HGENCODING=UTF-8
 export HGEDITOR=~/hgeditor
+command -v nvim >/dev/null && export SUDO_EDITOR=nvim
 export PAGER='less -RFX'
 export GH_PAGER='less -RFX'
 export CLAUDE_CODE_NO_FLICKER=1
