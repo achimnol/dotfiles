@@ -26,7 +26,7 @@ truncate_to_repo = false
 
 # Python virtualenv or pyenv version (built-in module)
 [python]
-format = "[\\[py:${pyenv_prefix}${version}( \\($virtualenv\\))\\]](bold yellow) "
+format = "[\\[py:${version}( \\($virtualenv\\))\\]](bold yellow) "
 pyenv_version_name = false
 detect_extensions = []
 detect_files = [".python-version"]
