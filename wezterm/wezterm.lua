@@ -52,4 +52,18 @@ local config = {
 -- Automatic switching for dark/light themes
 require("theme").set(config)
 
+-- Per-node overrides (not tracked in git): wezterm.local.lua in the config dir
+-- should return a function that receives and modifies the config table.
+-- Example:
+--
+--   return function(config)
+--     config.font_size = 11.0
+--   end
+local local_path = wezterm.config_dir .. "/wezterm.local.lua"
+local f = io.open(local_path, "r")
+if f ~= nil then
+  f:close()
+  dofile(local_path)(config)
+end
+
 return config
