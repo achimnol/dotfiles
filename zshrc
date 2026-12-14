@@ -50,6 +50,7 @@ export PYENV_ROOT="$HOME/.pyenv"
 command -v gvm >/dev/null && eval "$(gvm 1.26.4)"
 export GOPATH="$HOME/go"
 [ -d "$GOPATH/bin" ] && export PATH="$GOPATH/bin:$PATH"
+[ -d "$REX_BIN_DIR" ] && export PATH="$REX_BIN_DIR:$PATH"
 
 # --- Local config ---
 if [ -f ~/.zshrc_local ]; then
