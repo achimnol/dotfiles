@@ -41,6 +41,11 @@
             "group": "starship",
             "compatible_platforms": ["linux", "mac", "codespace"]
         },
+        "$XDG_CONFIG/mise/mise.toml": {
+            "source": "mise.toml",
+            "group": "mise",
+            "compatible_platforms": ["linux", "mac", "codespace"]
+        },
         ".dircolors": {
             "source": "dircolors",
             "compatible_platforms": ["linux", "mac"],
@@ -207,6 +212,7 @@
                     "sudo apt install -y libssl-dev libreadline-dev libgdbm-dev zlib1g-dev libbz2-dev liblzma-dev libsqlite3-dev libffi-dev",
                     "sudo apt install dnsutils iproute2",
                     "curl -sS https://starship.rs/install.sh | sh",
+                    "curl -fsSL https://mise.run | sh",
                     "bash ./scripts/install-ripgrep.sh",
                     "bash ./scripts/install-tmux.sh",
                     "bash ./scripts/install-mosh.sh",
@@ -214,7 +220,8 @@
                     "bash ./scripts/config-vim.sh",
                     "bash ./scripts/config-nvim.sh",
                     "bash ./scripts/config-ssh-agent.sh",
-                    "./gen-italics-terminfo.sh"
+                    "./gen-italics-terminfo.sh",
+                    "mise bootstrap"
                 ]
             },
             "mac": {
@@ -227,10 +234,12 @@
                     "brew install exa fd hexyl bat",
                     "brew install gh",
                     "brew install starship",
+                    "curl -fsSL https://mise.run | sh",
                     "bash ./scripts/install-ripgrep.sh",
                     "bash ./scripts/config-vim.sh",
                     "bash ./scripts/config-nvim.sh",
-                    "./gen-italics-terminfo.sh"
+                    "./gen-italics-terminfo.sh",
+                    "mise bootstrap"
                 ]
             },
             "codespace": {

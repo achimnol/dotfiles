@@ -40,14 +40,11 @@ _ssh_agent_sock="${XDG_RUNTIME_DIR:-/run/user/$UID}/ssh-agent.socket"
 unset _ssh_agent_sock
 %end
 [ -f "$(which direnv)" ] && eval "$(direnv hook zsh)"
-export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 [ -s "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 export PYENV_ROOT="$HOME/.pyenv"
 [ -d $PYENV_ROOT/bin ] && export PATH="$PYENV_ROOT/bin:$PATH"
 [ -d $PYENV_ROOT/bin ] && eval "$(pyenv init - zsh)"
-command -v gvm >/dev/null && eval "$(gvm 1.26.4)"
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 export GOPATH="$HOME/go"
 [ -d "$GOPATH/bin" ] && export PATH="$GOPATH/bin:$PATH"
 [ -d "$REX_BIN_DIR" ] && export PATH="$REX_BIN_DIR:$PATH"
